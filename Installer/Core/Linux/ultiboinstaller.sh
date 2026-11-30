@@ -72,7 +72,7 @@ if [ $# -ge 1 ]; then
 			;;
 		[fF][iI][xX][eE][sS])
 			# Build the fixes branch
-			FPC_BUILD=3.2.3
+			FPC_BUILD=3.2.5
 			FPC_BRANCH="ultibo-3.2"
 			FPC_NONSTABLE="FIXES"
 			LAZARUS_BUILD="4.9U"
@@ -100,7 +100,7 @@ if [ $# -ge 2 ]; then
 			;;
 		[fF][iI][xX][eE][sS])
 			# Build the fixes branch
-			FPC_BUILD=3.2.3
+			FPC_BUILD=3.2.5
 			FPC_BRANCH="ultibo-3.2"
 			FPC_NONSTABLE="FIXES"
 			LAZARUS_BUILD="4.9U"
