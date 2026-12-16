@@ -4,7 +4,7 @@
 # Based on the setup.sh script from http://getlazarus.org
 
 # The full version number of the stable compiler
-FPC_STABLE=3.2.2
+FPC_STABLE=3.2.4
 
 # Prevent this script from running as root
 if [ "$(id -u)" = "0" ]; then
