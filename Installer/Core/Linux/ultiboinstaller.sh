@@ -6,7 +6,7 @@
 # For the latest version of this script go to https://ultibo.org
 
 # The full version number of the stable compiler
-FPC_STABLE=3.2.2
+FPC_STABLE=3.2.4
 
 # Present a description of this script
 clear
@@ -44,8 +44,8 @@ case $REPLY in
 esac
 
 # The versions and Git branches of FreePascal and Lazarus we are building
-FPC_BUILD=3.2.2
-FPC_BRANCH="ultibo-3.2.2"
+FPC_BUILD=3.2.4
+FPC_BRANCH="ultibo-3.2.4"
 FPC_NONSTABLE=""
 LAZARUS_BUILD="4.8U"
 LAZARUS_CONFIG="112"
@@ -600,15 +600,37 @@ fi
 if [ "$CPU" = "armv6l" ]; then
 	CPU="arm"
 	COMPILER="ppcarm"
+
+	# There is no binary release for ARM Linux
+	# Temporarily keep using the 3.2.2 compiler
+	FPC_STABLE=3.2.2
 fi
 
 if [ "$CPU" = "armv7l" ]; then
 	CPU="arm"
 	COMPILER="ppcarm"
+
+	# There is no binary release for ARM Linux
+	# Temporarily keep using the 3.2.2 compiler
+	FPC_STABLE=3.2.2
 fi
 
 if [ "$CPU" = "aarch64" ]; then
-	COMPILER="ppca64"
+	BIT=$(getconf LONG_BIT)
+
+    # Detect 32 bit system on 64 bit kernel
+    if [ "$BIT" = "32" ]; then
+		CPU="arm"
+		COMPILER="ppcarm"
+
+		# There is no binary release for ARM Linux
+		# Temporarily keep using the 3.2.2 compiler
+		FPC_STABLE=3.2.2
+	fi
+
+	if [ "$BIT" = "64" ]; then
+		COMPILER="ppca64"
+	fi
 fi
 
 # Download from GitHub
