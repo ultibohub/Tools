@@ -280,7 +280,7 @@ begin
    WorkBuffer:=WorkBuffer + '    <TestBuildDirectory Value="' + AddTrailingSlash(GetTempDirectoryString) + '">' + LineEnd;
    WorkBuffer:=WorkBuffer + '    </TestBuildDirectory>' + LineEnd;
    WorkBuffer:=WorkBuffer + '    <Debugger Class="TGDBMIDebugger"/>' + LineEnd;
-   WorkBuffer:=WorkBuffer + '    <DebuggerFilename Value="' + StripTrailingSlash(ACompilerPath) + '\bin\i386-win32\gdb.exe">' + LineEnd;
+   WorkBuffer:=WorkBuffer + '    <DebuggerFilename Value="' + StripTrailingSlash(ACompilerPath) + '\bin\$(TargetCPU)-$(TargetOS)\gdb.exe">' + LineEnd;
    WorkBuffer:=WorkBuffer + '    </DebuggerFilename>' + LineEnd;
    WorkBuffer:=WorkBuffer + '  </EnvironmentOptions>' + LineEnd;
    WorkBuffer:=WorkBuffer + '</CONFIG>' + LineEnd;
